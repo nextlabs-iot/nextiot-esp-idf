@@ -1,0 +1,10 @@
+version: "0.6.0"
+description: "Connects ESP32 devices to NextIoT: data, commands, MQTT, logs and signed updates"
+license: "MIT"
+url: "https://github.com/nextlabs-iot/nextiot-esp-idf"
+repository: "https://github.com/nextlabs-iot/nextiot-esp-idf.git"
+repository_info:
+  path: "nextiot"
+issues: "https://github.com/nextlabs-iot/nextiot-esp-idf/issues"
+dependencies:
+  idf: ">=5.1"

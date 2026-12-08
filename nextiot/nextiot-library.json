@@ -1,0 +1,83 @@
+{
+  "key": "nextiot-esp-idf",
+  "name": "NextIoT for ESP-IDF",
+  "folder": "nextiot",
+  "version": "0.6.0",
+  "framework": "esp-idf",
+  "description": "An ESP-IDF component that connects any ESP32 with Wi-Fi or Ethernet to NextIoT: timestamped data over HTTPS or MQTT with an outbox kept in flash, dashboard controls and commands, device logs, remote settings, setup from the console or a phone, deep sleep, and signed updates over the air with rollback. The same rules and NVS keys as NextIoT for Arduino; only ESP-IDF's own components are used.",
+  "platforms": [
+    "esp32",
+    "esp32s2",
+    "esp32s3",
+    "esp32c2",
+    "esp32c3",
+    "esp32c5",
+    "esp32c6"
+  ],
+  "dependencies": [],
+  "compatibility": {
+    "esp_idf": ">=5.1"
+  },
+  "examples": [
+    {
+      "key": "SendData",
+      "title": "Send data",
+      "description": "Wi-Fi, time zone and two values every 30 seconds: the smallest NextIoT program.",
+      "path": "examples/SendData"
+    },
+    {
+      "key": "DashboardControls",
+      "title": "Dashboard controls",
+      "description": "A switch drives a pin with nextiot_bind_output(); a slider runs your own command; report_state sends the state.",
+      "path": "examples/DashboardControls"
+    },
+    {
+      "key": "OfflineBuffer",
+      "title": "Timestamps and offline buffer",
+      "description": "Readings keep the time they were measured and wait in flash while the server is unreachable.",
+      "path": "examples/OfflineBuffer"
+    },
+    {
+      "key": "Mqtt",
+      "title": "MQTT",
+      "description": "Data and commands over one MQTT connection instead of HTTPS requests.",
+      "path": "examples/Mqtt"
+    },
+    {
+      "key": "Logs",
+      "title": "Device logs",
+      "description": "Info, warning and error lines on the device's Logs tab.",
+      "path": "examples/Logs"
+    },
+    {
+      "key": "RemoteConfig",
+      "title": "Settings from the console",
+      "description": "Change the send interval with the set_config command, no new firmware.",
+      "path": "examples/RemoteConfig"
+    },
+    {
+      "key": "OtaUpdate",
+      "title": "Updates over the air",
+      "description": "Signed over-the-air updates with automatic rollback.",
+      "path": "examples/OtaUpdate"
+    },
+    {
+      "key": "OneFirmwareManyDevices",
+      "title": "One firmware for many devices",
+      "description": "Set each device up on the console or from a phone; one .bin serves the whole fleet.",
+      "path": "examples/OneFirmwareManyDevices"
+    },
+    {
+      "key": "DeepSleep",
+      "title": "Battery and deep sleep",
+      "description": "Wake, measure, send and sleep; readings wait in flash between wakes.",
+      "path": "examples/DeepSleep"
+    },
+    {
+      "key": "VerifiedServer",
+      "title": "Verified server (CA)",
+      "description": "The certificate bundle, or a CA of your own for a NextIoT with its own certificate.",
+      "path": "examples/VerifiedServer"
+    }
+  ]
+}

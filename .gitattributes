@@ -1,0 +1,4 @@
+/.github export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/test_app export-ignore

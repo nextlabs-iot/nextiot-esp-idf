@@ -1,0 +1,6 @@
+# The same partitions as Arduino's default, so a board keeps its NVS (and its
+# NextIoT set-up) when it moves between the two.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # The device test app and every example, for Xtensa and RISC-V.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [esp32, esp32c3]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Build the test app and every example with ESP-IDF v5.5.4
+        uses: espressif/esp-idf-ci-action@9d38657f3d789ca759b2b37aaf5ceffbc42c4f0d # v1
+        with:
+          esp_idf_version: v5.5.4
+          target: ${{ matrix.target }}
+          command: >-
+            set -e;
+            for project in test_app nextiot/examples/*/; do
+            echo "::group::${project}";
+            idf.py -C "${project}" -B "/tmp/nextiot-build/$(basename "${project}")" build;
+            echo "::endgroup::";
+            done
